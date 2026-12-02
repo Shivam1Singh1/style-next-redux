@@ -3,19 +3,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>YatriCabs - India's Leading One Way Intercity Cab Service Provider</title>
-    <meta name="description" content="Book reliable one way intercity car rentals across India with YatriCabs. Transparent GPS-based billing, professional drivers, and 24/7 support. No return fare for one-way trips." />
+    <meta name="theme-color" content="#15803d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>YatriCabs — One-way intercity cabs across Uttar Pradesh</title>
+    <meta
+      name="description"
+      content="Book chauffeur-driven one-way intercity cabs between Lucknow, Ayodhya, Gorakhpur, Varanasi, Prayagraj and Kanpur. Published per-km tariffs, GPS-measured billing, no charge for the return leg, free cancellation up to 2 hours before pickup."
+    />
     <meta name="author" content="YatriCabs" />
-    <meta name="keywords" content="car rental, cab booking, one way taxi, intercity travel, outstation cab, India taxi service" />
 
-    <meta property="og:title" content="YatriCabs - India's Leading One Way Intercity Cab Service Provider" />
-    <meta property="og:description" content="Book reliable one way intercity car rentals across India with transparent pricing and professional drivers." />
+    <meta property="og:title" content="YatriCabs — One-way intercity cabs across Uttar Pradesh" />
+    <meta
+      property="og:description"
+      content="Published per-km tariffs, GPS-measured billing, and no charge for the return leg you don't travel. Serving six cities in Uttar Pradesh."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="YatriCabs" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="YatriCabs — One-way intercity cabs across Uttar Pradesh" />
+    <meta
+      name="twitter:description"
+      content="Published per-km tariffs, GPS-measured billing, and no charge for the return leg you don't travel."
+    />
+
+    <!--
+      og:image / twitter:image are intentionally omitted: the previous tags
+      pointed at a third-party builder's logo, so every shared link previewed
+      someone else's brand. Add a self-hosted 1200x630 image at /og-image.png
+      and re-add the tags once the asset exists.
+    -->
+    <!--
+      Applies the stored/system theme before first paint. Without this the Vite
+      SPA paints light tokens, then ThemeProvider adds .dark after hydration, and
+      every transition-colors element visibly cross-fades on load.
+    -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (!t || t === "system") {
+            t = window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          }
+          document.documentElement.classList.toggle("dark", t === "dark");
+          document.documentElement.style.colorScheme = t;
+        } catch (e) {}
+      })();
+    </script>
   </head>
 
   <body>

@@ -1,113 +1,138 @@
+import {
+  BadgeIndianRupee,
+  CarFront,
+  CreditCard,
+  Home,
+  Satellite,
+  ShieldCheck,
+  Timer,
+  UserCheck,
+} from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Clock, Car, Smartphone, DollarSign, MapPin, Users, Shield, Award } from "lucide-react";
+import { CAR_TYPES, CITIES } from "@/lib/booking";
 
-const features = [
+/**
+ * The page previously carried three near-identical "why choose us" blocks.
+ * They are consolidated here: three headline differentiators, then the
+ * operational details that back them up.
+ */
+
+const differentiators = [
   {
-    icon: Clock,
-    title: "FAST RESPONSE TIME",
-    description: "Experience The Best Car Rental Service With Driver For Local Or Outstation Trips. Enjoy Prompt Response Times And Seamless Car Hire Service, Ensuring You Get On The Road Quickly."
+    icon: BadgeIndianRupee,
+    title: "You don't pay for the empty return leg",
+    description:
+      "Most operators bill a one-way trip as a round trip, because their car has to drive home empty. We pair your trip with another going the other way, so a one-way fare stays a one-way fare.",
   },
   {
-    icon: Car,
-    title: "VAST FLEET",
-    description: "We Offer A Wide Range Of Rental Cars Including Sedans, SUVs, MUVs, Premium Sedans, And Tempo Travellers To Meet All Your Car Hire Needs."
+    icon: Satellite,
+    title: "The meter is a GPS log, not a promise",
+    description:
+      "Distance is recorded from the vehicle's GPS trail, so the figure on your invoice is the distance actually driven. You can ask for the trail and we will send it.",
   },
   {
-    icon: Smartphone,
-    title: "EASY TO ORDER",
-    description: "Easily Book A Cab Online Through Our User-Friendly Website, Mobile Application, Or By Calling Our Customer Support Team."
+    icon: CreditCard,
+    title: "The tariff is published, not quoted",
+    description:
+      "Our rate card sits on this page. It does not move with demand, time of day, or how often you have refreshed. Call us and you will be quoted the same number.",
   },
-  {
-    icon: DollarSign,
-    title: "GREAT TARIFFS",
-    description: "Rent A Car At The Lowest Rates! Our Car Hire Tariffs Are Highly Competitive Compared To Other Operators. Book Online Cabs At The Best Prices With Yatri Car Rental."
-  }
 ];
 
-const whyChoose = [
+const operations = [
   {
-    icon: MapPin,
-    title: "GPS BASED BILLING SYSTEM",
-    description: "Since The GPS Data Captures The Actual Distance And Time Travelled, It Reduce The Chance Of Kilometer Tampering Or Discrepancies In Billing."
+    icon: Timer,
+    title: "Confirmed in 15 minutes",
+    description:
+      "Request a cab and a real person calls you back within 15 minutes with the driver's name, number and vehicle registration.",
   },
   {
-    icon: Users,
-    title: "NOW AVAILABLE ROUTES ARE!",
-    description: "Lucknow | Gorakhpur | Varanasi | Ayodhya | Allahabad | Bareilly"
+    icon: CarFront,
+    title: `${CAR_TYPES.length} vehicle classes`,
+    description: `From a hatchback for two to a ${CAR_TYPES[3].models.toLowerCase()} for a group of 25. Every car is air-conditioned and commercially insured.`,
   },
   {
-    icon: Shield,
-    title: "RETURN FARE, NOT FAIR!",
-    description: "Why Pay For Return Journey When You Are Travelling Oneway? Now Get Discounted AC Taxi At Just Half Of The Round Trip Cost For Your One Way Travel."
-  }
+    icon: UserCheck,
+    title: "Police-verified drivers",
+    description:
+      "Every driver holds a commercial licence, has passed police verification, and has driven these routes before.",
+  },
+  {
+    icon: Home,
+    title: "Doorstep pickup and drop",
+    description:
+      "The cab comes to your address and takes you to theirs. No meeting points, no last-mile scramble at either end.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Free cancellation",
+    description:
+      "Cancel up to 2 hours before pickup at no charge. No card is taken at booking, so there is nothing to refund.",
+  },
+  {
+    icon: CreditCard,
+    title: "Pay how you like",
+    description:
+      "UPI, card, net banking or cash to the driver at the end of the trip. Nothing is charged upfront.",
+  },
 ];
 
 export const FeaturesSection = () => {
   return (
-    <section className="py-20 bg-background">
-      <div className="container mx-auto px-6">
-        {/* Header */}
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            INDIA'S PREMIER INTERCITY AND LOCAL TAXI SERVICES
+    <section id="why-us" className="scroll-mt-16 bg-background py-16 lg:py-20">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="mb-12 text-center">
+          <h2 className="mb-4 text-3xl font-bold text-foreground lg:text-4xl">
+            Why book with YatriCabs
           </h2>
-          <p className="text-lg text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-            At Yatri Cabs, We Pride Ourselves On Being A Top-Tier Online Oneway Cab Booking Service, 
-            Delivering Reliable And Premium Intercity And Local Taxi Services. With Over A Decade Of Experience, 
-            Instead Of Self-Drive Car Rental, We Have Become The Leading Driver-Driven One Way Car Rental Company In India, 
-            Renowned For Our Extensive Coverage Across The Country.
+          <p className="mx-auto max-w-3xl text-lg leading-relaxed text-muted-foreground">
+            We run chauffeur-driven intercity and local taxis across{" "}
+            {CITIES.length} cities in Uttar Pradesh. Three things set the service
+            apart, and all three are things you can check rather than take on trust.
           </p>
         </div>
 
-        {/* Why Yatri Section */}
-        <div className="mb-20">
-          <div className="text-center mb-12">
-            <h3 className="text-3xl lg:text-4xl font-bold text-foreground mb-2">
-              WHY <span className="text-primary">YATRI</span> ?
-            </h3>
-          </div>
-          
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Car Image Placeholder */}
-            <div className="relative">
-              <div className="bg-gradient-to-br from-accent to-accent/50 rounded-2xl p-8 h-80 flex items-center justify-center">
-                <Car className="w-32 h-32 text-primary animate-float" />
-              </div>
-            </div>
-            
-            {/* Features */}
-            <div className="space-y-6">
-              {features.map((feature, index) => (
-                <div key={index} className="flex items-start space-x-4 animate-slide-up" 
-                     style={{ animationDelay: `${index * 0.1}s` }}>
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <feature.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-semibold text-foreground mb-2">{feature.title}</h4>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{feature.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Additional Features */}
-        <div className="grid md:grid-cols-3 gap-8">
-          {whyChoose.map((item, index) => (
-            <Card key={index} className="text-center p-6 hover:shadow-lg transition-shadow duration-300 animate-fade-in"
-                  style={{ animationDelay: `${index * 0.2}s` }}>
-              <CardContent className="pt-6">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <item.icon className="w-8 h-8 text-primary" />
-                </div>
-                <h3 className="text-lg font-semibold text-foreground mb-3">{item.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
+        {/* Headline differentiators */}
+        <div className="mb-16 grid gap-6 lg:grid-cols-3">
+          {differentiators.map((item) => (
+            <Card
+              key={item.title}
+              className="border-primary/20 transition-shadow duration-300 hover:shadow-lg"
+            >
+              <CardContent className="p-6">
+                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                  <item.icon className="h-6 w-6 text-primary" aria-hidden="true" />
+                </span>
+                <h3 className="mb-2 text-lg font-semibold text-foreground">
+                  {item.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
               </CardContent>
             </Card>
           ))}
+        </div>
+
+        {/* Operational detail */}
+        <div>
+          <h3 className="mb-8 text-center text-2xl font-bold text-foreground">
+            What that looks like in practice
+          </h3>
+          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {operations.map((item) => (
+              <div key={item.title} className="flex gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
+                  <item.icon className="h-5 w-5 text-primary" aria-hidden="true" />
+                </span>
+                <div>
+                  <h4 className="mb-1 font-semibold text-foreground">{item.title}</h4>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
